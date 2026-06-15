@@ -1,0 +1,55 @@
+{
+  "brand": "UmrohBarokah",
+  "navLinks": [
+    { "id": "beranda", "label": "Beranda" },
+    { "id": "paket", "label": "Paket" },
+    { "id": "cara-pesan", "label": "Cara Pesan" },
+    { "id": "kontak", "label": "Kontak" }
+  ],
+  "hero": {
+    "title": "Wujudkan Umroh Impian Anda Bersama Travel Amanah",
+    "subtitle": "Pilih paket umroh terbaik dengan harga transparan, hotel dekat Masjid, dan pembimbing berpengalaman.",
+    "ctaText": "Lihat Paket Umroh",
+    "image": "https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=1400&q=80"
+  },
+  "colors": {
+    "primary": "#0f766e",
+    "secondary": "#f59e0b",
+    "accent": "#0ea5e9"
+  },
+  "whatsappNumber": "6281234567890",
+  "orderGuide": [
+    "Pilih paket umroh yang sesuai kebutuhan Anda.",
+    "Klik tombol Pesan via WhatsApp pada paket yang dipilih.",
+    "Tim kami akan mengirim formulir data jamaah dan rincian pembayaran.",
+    "Lakukan pembayaran DP untuk mengamankan kursi keberangkatan.",
+    "Tim kami memandu proses manasik, kelengkapan dokumen, hingga keberangkatan."
+  ],
+  "footer": {
+    "company": "PT Umroh Barokah Nusantara",
+    "address": "Jl. Harmoni Ibadah No. 12, Jakarta",
+    "phone": "+62 812-3456-7890",
+    "email": "info@umrohbarokah.id",
+    "copyright": "Copyright 2026 UmrohBarokah. All rights reserved."
+  },
+  "packages": [
+    {
+      "id": "paket-hemat",
+      "title": "Paket Umroh Hemat 9 Hari",
+      "price": 28900000,
+      "description": "<p>Pilihan ekonomis untuk ibadah lebih tenang dengan fasilitas esensial terbaik.</p>"
+    },
+    {
+      "id": "paket-nyaman",
+      "title": "Paket Umroh Nyaman 12 Hari",
+      "price": 34900000,
+      "description": "<p>Durasi lebih panjang dengan hotel lebih dekat area masjid dan konsumsi lengkap.</p>"
+    },
+    {
+      "id": "paket-vip",
+      "title": "Paket Umroh VIP 13 Hari",
+      "price": 45900000,
+      "description": "<p>Fasilitas premium, pendamping khusus, dan jadwal perjalanan lebih eksklusif.</p>"
+    }
+  ]
+}

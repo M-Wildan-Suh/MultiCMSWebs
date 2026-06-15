@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Keep existing files/folders accessible (login, admin, js, etc.)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Route slug paths to index.html (multisite)
+RewriteRule ^ index.html [L]

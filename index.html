@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UmrohBarokah - Paket Umroh Terpercaya</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Poppins', 'sans-serif'],
+            body: ['Nunito', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="node_modules/summernote/dist/summernote-lite.min.css">
+  <style>
+    html { scroll-behavior: smooth; }
+
+    .cms-panel-enter {
+      animation: cmsPanelSlideIn 220ms ease-out;
+    }
+
+    .cms-rail-enter {
+      animation: cmsRailSlideIn 220ms ease-out;
+    }
+
+    @keyframes cmsPanelSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes cmsRailSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  </style>
+</head>
+<body class="font-body bg-slate-50 text-slate-800">
+  <div id="app"></div>
+
+  <template id="navbarTemplate">
+    <header class="sticky top-0 z-50 backdrop-blur bg-white/90 border-b border-slate-200">
+      <nav class="max-w-7xl mx-auto px-4 md:px-8 py-3 flex items-center justify-between">
+        <div id="navBrand" class="font-display font-bold text-2xl"></div>
+        <ul id="navLinks" class="hidden md:flex gap-6 font-semibold text-sm"></ul>
+      </nav>
+    </header>
+  </template>
+
+  <template id="footerTemplate">
+    <footer id="kontak" class="text-slate-100">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 py-12 grid md:grid-cols-2 gap-8">
+        <div>
+          <h3 id="footerCompany" class="font-display text-2xl font-bold mb-2"></h3>
+          <p id="footerAddress"></p>
+        </div>
+        <div class="md:text-right">
+          <p><strong>Telepon:</strong> <span id="footerPhone"></span></p>
+          <p><strong>Email:</strong> <span id="footerEmail"></span></p>
+        </div>
+      </div>
+      <div id="footerCopyright" class="border-t border-white/20 py-4 text-center text-sm"></div>
+    </footer>
+  </template>
+
+  <template id="cmsMenuTemplate">
+    <button id="toggleCms" class="fixed right-4 top-20 md:right-6 z-[70] px-4 py-3 rounded-full text-white font-semibold text-sm shadow-xl hover:brightness-90 transition duration-150"></button>
+    <aside id="cmsSectionRail"></aside>
+    <aside id="cmsPanel"></aside>
+  </template>
+
+  <script src="node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="node_modules/summernote/dist/summernote-lite.min.js"></script>
+  <script src="node_modules/lucide/dist/umd/lucide.min.js"></script>
+  <script src="js/cms-form-field-renderers.js"></script>
+  <script src="js/landing-section-partials.js"></script>
+  <script src="js/landing-section-renderers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
