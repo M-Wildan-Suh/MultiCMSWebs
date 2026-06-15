@@ -2,7 +2,6 @@ const STORAGE_KEY_PREFIX = 'umroh_cms_site_data_v1_';
 const SITES_KEY = 'umroh_cms_sites_v1';
 const USERS_KEY = 'umroh_cms_users_v1';
 const SESSION_KEY = 'umroh_cms_session_v1';
-const OPENAI_API_KEY_STORAGE_KEY = 'umroh_cms_openai_api_key_v1';
 const OPENAI_MODEL = 'gpt-4.1-mini';
 const CURRENT_PATH = decodeURIComponent(window.location.pathname);
 const APP_BASE_PATH = resolveBasePath();
@@ -709,46 +708,6 @@ Aturan:
 `.trim();
 }
 
-function isLikelyOpenAiApiKey(value) {
-  const normalized = String(value || '').trim();
-  return /^sk-[A-Za-z0-9][A-Za-z0-9_-]*$/.test(normalized);
-}
-
-function getStoredOpenAiApiKey() {
-  try {
-    return String(localStorage.getItem(OPENAI_API_KEY_STORAGE_KEY) || '').trim();
-  } catch (_) {
-    return '';
-  }
-}
-
-function saveOpenAiApiKey(apiKey) {
-  try {
-    if (!apiKey) {
-      localStorage.removeItem(OPENAI_API_KEY_STORAGE_KEY);
-      return;
-    }
-    localStorage.setItem(OPENAI_API_KEY_STORAGE_KEY, apiKey);
-  } catch (_) {
-    // Ignore storage failures and fall back to one-time entry.
-  }
-}
-
-function requestOpenAiApiKey() {
-  const existing = getStoredOpenAiApiKey();
-  const input = prompt('Masukkan OpenAI API Key untuk generate JSON tema', existing);
-  if (input === null) return '';
-  const next = String(input || '').trim();
-  if (isLikelyOpenAiApiKey(next)) {
-    saveOpenAiApiKey(next);
-    return next;
-  }
-  if (next) {
-    alert('Format OpenAI API Key tidak valid. Gunakan key yang diawali "sk-".');
-  }
-  return '';
-}
-
 function normalizeHexColor(value, fallback) {
   const normalized = String(value || '').trim();
   if (/^#[0-9a-fA-F]{6}$/.test(normalized)) return normalized;
@@ -1035,25 +994,15 @@ function applyThemeConsistency(data, theme) {
   return themed;
 }
 
-async function generateJsonFromTheme(theme, apiKey, model) {
-  const response = await fetch('https://api.openai.com/v1/responses', {
+async function generateJsonFromTheme(theme, model) {
+  const response = await fetch(`${APP_BASE_PATH}openai-theme.php`, {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`
+      'Content-Type': 'application/json'
     },
     body: JSON.stringify({
       model,
-      input: [
-        {
-          role: 'system',
-          content: 'Kamu hanya membalas objek JSON valid.'
-        },
-        {
-          role: 'user',
-          content: buildThemePrompt(theme)
-        }
-      ]
+      theme
     })
   });
 
@@ -2353,21 +2302,10 @@ function bindEvents() {
       const themeInput = document.getElementById('themePromptInput');
 
       const theme = String(themeInput?.value || '').trim();
-      const apiKey = getStoredOpenAiApiKey() || requestOpenAiApiKey();
       const model = String(OPENAI_MODEL || '').trim() || 'gpt-4.1-mini';
 
       if (!theme) {
         alert('Tema website wajib diisi.');
-        return;
-      }
-
-      if (!apiKey) {
-        alert('OpenAI API Key belum diisi.');
-        return;
-      }
-
-      if (!isLikelyOpenAiApiKey(apiKey)) {
-        alert('Format OpenAI API Key tidak valid. Gunakan key yang diawali "sk-".');
         return;
       }
 
@@ -2376,7 +2314,7 @@ function bindEvents() {
         generatingTheme = true;
         setGenerateButtonLoading(true);
 
-        const aiJson = await generateJsonFromTheme(theme, apiKey, model);
+        const aiJson = await generateJsonFromTheme(theme, model);
         const normalized = applyThemeConsistency(aiJson, theme);
         cmsData = await enrichImagesFromOpenverse(normalized, theme);
         saveData();
@@ -2541,14 +2479,14 @@ function renderAdminPage() {
 
       let nextData = structuredClone(defaultData);
       if (theme) {
-        const apiKey = getStoredOpenAiApiKey();
         const model = String(OPENAI_MODEL || '').trim() || 'gpt-4.1-mini';
-        if (!apiKey || !isLikelyOpenAiApiKey(apiKey)) {
-          alert('Site dibuat dengan default karena OpenAI API Key belum tersimpan atau belum valid.');
-        } else {
-          const aiJson = await generateJsonFromTheme(theme, apiKey, model);
+        try {
+          const aiJson = await generateJsonFromTheme(theme, model);
           const normalized = applyThemeConsistency(aiJson, theme);
           nextData = await enrichImagesFromOpenverse(mergeData(normalized), theme);
+        } catch (err) {
+          console.error(err);
+          alert(`Site dibuat dengan default karena generate AI gagal: ${err.message}`);
         }
       }
 
